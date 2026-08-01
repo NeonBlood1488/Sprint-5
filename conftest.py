@@ -35,11 +35,22 @@ def generate_invalid_password():    # Неверный пароль
 def registered_user(driver, generate_user_data):
     user_data = generate_user_data
     driver.get(BASE_URL)
-    driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()    # Переход на страницу логина через "Личный кабинет"
-    driver.find_element(*LoginPageLocators.REGISTER_LINK).click()             # Переход на страницу регистрации
-    driver.find_element(*RegisterPageLocators.NAME_INPUT).send_keys(user_data["name"])             # Заполнение формы регистрации
-    driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user_data["email"])           # Заполнение формы регистрации
-    driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])     # Заполнение формы регистрации
+    driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
+    driver.find_element(*LoginPageLocators.REGISTER_LINK).click()
+    driver.find_element(*RegisterPageLocators.NAME_INPUT).send_keys(user_data["name"])
+    driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user_data["email"])
+    driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])
     driver.find_element(*RegisterPageLocators.REGISTER_BUTTON).click()
-    WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON))  # Ожидание появления кнопки "Войти"
+    
+    # Пытаемся нажать "Сохранить", если окно появляется
+    try:
+        save_button = WebDriverWait(driver, 3).until(
+            EC.element_to_be_clickable(RegisterPageLocators.SAVE_BUTTON)
+        )
+        save_button.click()
+    except:
+        pass  # Кнопка не появилась - продолжаем
+    
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON))
     return user_data
+
