@@ -22,7 +22,7 @@ class TestRegistration:
         assert driver.current_url == f"{BASE_URL}login"    # Проверка того, что текущий URL соответствует странице входа
 
     def test_registration_invalid_password(self, driver, generate_user_data, generate_invalid_password):
-        driver.get("https://stellarburgers.nomoreparties.site/")
+        driver.get(BASE_URL)
 
         # Переход на страницу входа, затем на страницу регистрации
         driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click() 
