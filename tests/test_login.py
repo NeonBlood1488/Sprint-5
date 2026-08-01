@@ -27,7 +27,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
         # Закрываем модальное окно с кнопкой "Сохранить", если оно появилось
-        #self._close_save_modal(driver)
+        self._close_save_modal(driver)
         
         # Ожидаем появления кнопки "Личный кабинет"
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
@@ -43,7 +43,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
         # Закрываем модальное окно с кнопкой "Сохранить"
-        #self._close_save_modal(driver)
+        self._close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
@@ -58,7 +58,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
         # Закрываем модальное окно с кнопкой "Сохранить"
-        #self._close_save_modal(driver)
+        self._close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
@@ -73,7 +73,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
         # Закрываем модальное окно с кнопкой "Сохранить"
-        #self._close_save_modal(driver)
+        self._close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL

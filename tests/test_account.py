@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, AccountPageLocators, LoginPageLocators
-from conftest import BASE_URL # Главная страница сайта
+from conftest import BASE_URL   # Главная страница сайта
 
 class TestAccount:
 
