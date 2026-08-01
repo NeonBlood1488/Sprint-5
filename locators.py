@@ -30,5 +30,5 @@ class ForgotPasswordPageLocators:
 
 class AccountPageLocators:
     LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выйти']")    # Кнопка "Выйти" в личном кабинете
-    PROFILE_TITLE = (By.CSS_SELECTOR, ".profile__title")      # Заголовок "Профиль" (для проверки входа)
+    PROFILE_TITLE = (By.XPATH, "//h2[text()='Профиль']")      # Заголовок "Профиль" (для проверки входа)
     SAVE_BUTTON = (By.XPATH, "//button[text()='Сохранить']")  # Кнопка "Сохранить" в модальном окне

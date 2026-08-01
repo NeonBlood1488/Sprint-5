@@ -8,7 +8,7 @@ import random
 import string
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators
 
-BASE_URL = "https://stellarburgers.education-services.ru/"    # URL сайта
+BASE_URL = "https://stellarburgers.education-services.ru/"
 
 @pytest.fixture(scope="function")
 def driver():
@@ -22,14 +22,14 @@ def generate_user_data():
     first_name = "Test"
     last_name = "User"
     random_number = ''.join(random.choices(string.digits, k=3))
-    email = f"{first_name}_{last_name}_{random_number}@yandex.ru"
-    password = "123456"  # минимальная длина 6 символов
+    email = f"{first_name}{last_name}{random_number}@yandex.ru"
+    password = "123456"
     name = first_name
     return {"email": email, "password": password, "name": name}
 
 @pytest.fixture
-def generate_invalid_password():    # Неверный пароль
-    return "12345"    # Менее 6 символов
+def generate_invalid_password():
+    return "12345"
 
 @pytest.fixture
 def registered_user(driver, generate_user_data):
@@ -41,16 +41,5 @@ def registered_user(driver, generate_user_data):
     driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user_data["email"])
     driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])
     driver.find_element(*RegisterPageLocators.REGISTER_BUTTON).click()
-    
-    # Пытаемся нажать "Сохранить", если окно появляется
-    try:
-        save_button = WebDriverWait(driver, 3).until(
-            EC.element_to_be_clickable(RegisterPageLocators.SAVE_BUTTON)
-        )
-        save_button.click()
-    except:
-        pass  # Кнопка не появилась - продолжаем
-    
     WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON))
     return user_data
-
