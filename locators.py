@@ -11,7 +11,7 @@ class MainPageLocators:
 
 class LoginPageLocators:
     EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")          # Поле Email
-    PASSWORD_INPUT = (By.XPATH, "//label[text()='Password']/following-sibling::input")    # Поле Пароль
+    PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input")    # Поле Пароль
     LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")                                 # Кнопка "Войти"
     REGISTER_LINK = (By.XPATH, "//a[text()='Зарегистрироваться']")                        # Ссылка "Зарегистрироваться"
     FORGOT_PASSWORD_LINK = (By.XPATH, "//a[text()='Восстановить пароль']")                # Ссылка "Восстановить пароль"
@@ -19,9 +19,10 @@ class LoginPageLocators:
 class RegisterPageLocators:
     NAME_INPUT = (By.XPATH, "//label[text()='Имя']/following-sibling::input")        # Поле "Имя"
     EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")     # Поле "Email"
-    PASSWORD_INPUT = (By.XPATH, "//input[@name='Пароль']")                           # Поле Пароль
+    PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input") # Поле Пароль
     REGISTER_BUTTON = (By.XPATH, "//button[text()='Зарегистрироваться']")            # Кнопка "Зарегистрироваться"
     PASSWORD_ERROR = (By.XPATH, "//p[contains(text(), 'Некорректный пароль')]")      # Ошибка для пароля
+    LOGIN_LINK = (By.XPATH, "//a[text()='Войти']")                                   # ссылка на странице регистрации
 
 class ForgotPasswordPageLocators:
     LOGIN_BUTTON = (By.XPATH, "//a[text()='Войти']")          # Кнопка "Войти" на странице восстановления
