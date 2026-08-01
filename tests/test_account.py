@@ -1,12 +1,11 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, AccountPageLocators, LoginPageLocators
-from conftest import BASE_URL
+from conftest import BASE_URL # Главная страница сайта
 
 class TestAccount:
 
     def test_go_to_personal_account(self, driver, registered_user):
-        # Открываем главную страницу сайта
         driver.get(BASE_URL)
         
         # Авторизация пользователя
@@ -21,14 +20,13 @@ class TestAccount:
         # Переход в личный кабинет
         driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
         
-        # ✅ Проверяем URL страницы профиля вместо заголовка
-        WebDriverWait(driver, 5).until(
-            lambda d: "/account/profile" in d.current_url
-        )
+        # Проверка URL страницы профиля
+        WebDriverWait(driver, 5).until(lambda d: "/account/profile" in d.current_url)
         assert "/account/profile" in driver.current_url
 
     def test_go_to_constructor_from_account(self, driver, registered_user):
         driver.get(BASE_URL)
+
         # Авторизация пользователя
         driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
@@ -38,7 +36,7 @@ class TestAccount:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
         
-        # ✅ Проверяем URL страницы профиля
+        # Проверка URL страницы профиля
         WebDriverWait(driver, 5).until(lambda d: "/account/profile" in d.current_url)
         assert "/account/profile" in driver.current_url
         
@@ -51,6 +49,7 @@ class TestAccount:
 
     def test_go_to_main_from_logo(self, driver, registered_user):
         driver.get(BASE_URL)
+
         driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
@@ -59,7 +58,6 @@ class TestAccount:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
         
-        # ✅ Проверяем URL страницы профиля
         WebDriverWait(driver, 5).until(lambda d: "/account/profile" in d.current_url)
         assert "/account/profile" in driver.current_url
         
@@ -72,6 +70,7 @@ class TestAccount:
 
     def test_logout(self, driver, registered_user):
         driver.get(BASE_URL)
+
         driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
@@ -80,7 +79,6 @@ class TestAccount:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
         
-        # ✅ Проверяем URL страницы профиля
         WebDriverWait(driver, 5).until(lambda d: "/account/profile" in d.current_url)
         assert "/account/profile" in driver.current_url
         
