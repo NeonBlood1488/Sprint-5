@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 
 class MainPageLocators:
     LOGIN_BUTTON_MAIN = (By.XPATH, "//button[text()='Войти в аккаунт']")       # Кнопка "Войти в аккаунт"
-    PERSONAL_ACCOUNT_BUTTON = (By.XPATH, "//a[contains(@class, 'AppHeader_header__link') and @href='/account']")   ### Исправленный локатор для кнопки "Личный кабинет"
+    PERSONAL_ACCOUNT_BUTTON = (By.XPATH, "//a[@href='/account']")   ### Исправленный локатор для кнопки "Личный кабинет"
     CONSTRUCTOR_BUTTON = (By.XPATH, "//p[text()='Конструктор']")               # Кнопка "Конструктор"
     LOGO = (By.XPATH, "//a[@href='/']")                                        ### Новый локатор для логотипа Stellar Burgers
     BUNS_TAB = (By.XPATH, "//span[text()='Булки']/parent::div")                # Разделы конструктора
