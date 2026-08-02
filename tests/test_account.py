@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, AccountPageLocators, LoginPageLocators
-from config import BASE_URL
+from config import BASE_URL   # Импорт главной страницы
 
 class TestAccount:
     def test_go_to_personal_account(self, driver, registered_user):
@@ -64,3 +64,4 @@ class TestAccount:
         driver.find_element(*AccountPageLocators.LOGOUT_BUTTON).click()
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON))
         assert driver.current_url == f"{BASE_URL}login"
+#67

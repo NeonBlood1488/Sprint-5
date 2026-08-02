@@ -5,7 +5,6 @@ import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
-from config import BASE_URL  # Импортируем константу из config.py
 from helpers import register_user  # Импортируем функцию из helpers.py
 
 @pytest.fixture(scope="function")
@@ -29,6 +28,5 @@ def generate_user_data():
 @pytest.fixture
 def registered_user(driver, generate_user_data):
     user_data = generate_user_data
-    # Вызываем функцию регистрации из helpers вместо примитивной логики
-    register_user(driver, user_data)
+    register_user(driver, user_data)     # Вызов функции регистрации из helpers вместо примитивной логики
     return user_data

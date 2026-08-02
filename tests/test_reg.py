@@ -25,6 +25,4 @@ class TestRegistration:
         driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user["email"])
         driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(INVALID_PASSWORD)
         driver.find_element(*RegisterPageLocators.REGISTER_BUTTON).click()
-
-        assert WebDriverWait(driver, 5).until(
-            EC.visibility_of_element_located(RegisterPageLocators.PASSWORD_ERROR)).is_displayed()
+        assert WebDriverWait(driver, 5).until(EC.visibility_of_element_located(RegisterPageLocators.PASSWORD_ERROR)).is_displayed() # Ожидание элемента перенес внутрь ассерта

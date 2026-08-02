@@ -1,22 +1,18 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
-from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, ForgotPasswordPageLocators, AccountPageLocators
-from config import BASE_URL
-from helpers import close_save_modal  # Импортируем функцию из helpers
-
+from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, ForgotPasswordPageLocators
+from config import BASE_URL   # Импорт главной страницы
+from helpers import close_save_modal  # Импорт функцию из helpers
 
 class TestLogin:
-
     def test_login_from_main_button(self, driver, registered_user):
         driver.get(BASE_URL)
         driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
-        
-        # Вызываем функцию из helpers вместо self._close_save_modal
+        # Закрываем модальное окно с кнопкой "Сохранить", если оно появилось
         close_save_modal(driver)
-        
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
@@ -26,9 +22,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
-        
         close_save_modal(driver)
-        
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
@@ -40,9 +34,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
-        
         close_save_modal(driver)
-        
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
@@ -54,8 +46,6 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
-        
         close_save_modal(driver)
-        
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
