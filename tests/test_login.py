@@ -1,38 +1,23 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
-from selenium.common.exceptions import TimeoutException
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, ForgotPasswordPageLocators, AccountPageLocators
 from config import BASE_URL
+from helpers import close_save_modal  # Импортируем функцию из helpers
 
 
 class TestLogin:
-    def _close_save_modal(self, driver):
-        try:
-            save_button = WebDriverWait(driver, 3).until(EC.element_to_be_clickable(AccountPageLocators.SAVE_BUTTON))
-            save_button.click()
-        except TimeoutException:
-            pass  # Окно не появилось - продолжаем
 
     def test_login_from_main_button(self, driver, registered_user):
         driver.get(BASE_URL)
-        
-        # Нажимаем кнопку "Войти в аккаунт" на главной странице
         driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
-        
-        # Вводим email и пароль
         driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(registered_user["email"])
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
-        
-        # Нажимаем кнопку "Войти"
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
-        # Закрываем модальное окно с кнопкой "Сохранить", если оно появилось
-        self._close_save_modal(driver)
+        # Вызываем функцию из helpers вместо self._close_save_modal
+        close_save_modal(driver)
         
-        # Ожидаем появления кнопки "Личный кабинет"
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
-        
-        # Проверяем, что после входа мы вернулись на главную страницу
         assert driver.current_url == BASE_URL
 
     def test_login_from_personal_account(self, driver, registered_user):
@@ -42,8 +27,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
-        # Закрываем модальное окно с кнопкой "Сохранить"
-        self._close_save_modal(driver)
+        close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
@@ -57,8 +41,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
-        # Закрываем модальное окно с кнопкой "Сохранить"
-        self._close_save_modal(driver)
+        close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
@@ -72,8 +55,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(registered_user["password"])
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
         
-        # Закрываем модальное окно с кнопкой "Сохранить"
-        self._close_save_modal(driver)
+        close_save_modal(driver)
         
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
