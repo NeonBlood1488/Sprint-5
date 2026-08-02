@@ -5,11 +5,8 @@ import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
-from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators
-
-BASE_URL = "https://stellarburgers.education-services.ru/"
+from config import BASE_URL  # Импортируем константу из config.py
+from helpers import register_user  # Импортируем функцию из helpers.py
 
 @pytest.fixture(scope="function")
 def driver():
@@ -22,7 +19,6 @@ def driver():
 def generate_user_data():
     first_name = "Test"
     last_name = "User"
-    # Генерируем уникальный email с timestamp и случайными цифрами
     timestamp = str(int(time.time() * 1000))
     random_number = ''.join(random.choices(string.digits, k=3))
     email = f"{first_name}{last_name}{timestamp}{random_number}@yandex.ru"
@@ -31,21 +27,8 @@ def generate_user_data():
     return {"email": email, "password": password, "name": name}
 
 @pytest.fixture
-def generate_invalid_password():
-    return "12345"
-
-@pytest.fixture
 def registered_user(driver, generate_user_data):
     user_data = generate_user_data
-    driver.get(BASE_URL)
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
-    driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LoginPageLocators.REGISTER_LINK))
-    driver.find_element(*LoginPageLocators.REGISTER_LINK).click()
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegisterPageLocators.NAME_INPUT))
-    driver.find_element(*RegisterPageLocators.NAME_INPUT).send_keys(user_data["name"])
-    driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user_data["email"])
-    driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])
-    driver.find_element(*RegisterPageLocators.REGISTER_BUTTON).click()
-    WebDriverWait(driver, 7).until(EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON))
+    # Вызываем функцию регистрации из helpers вместо примитивной логики
+    register_user(driver, user_data)
     return user_data
