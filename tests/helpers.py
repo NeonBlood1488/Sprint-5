@@ -1,0 +1,36 @@
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
+from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, AccountPageLocators
+from config import BASE_URL    # Импорт BASE_URL
+
+
+def register_user(driver, user_data):
+    driver.get(BASE_URL)
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON)
+    )
+    driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located(LoginPageLocators.REGISTER_LINK)
+    )
+    driver.find_element(*LoginPageLocators.REGISTER_LINK).click()
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located(RegisterPageLocators.NAME_INPUT)
+    )
+    driver.find_element(*RegisterPageLocators.NAME_INPUT).send_keys(user_data["name"])
+    driver.find_element(*RegisterPageLocators.EMAIL_INPUT).send_keys(user_data["email"])
+    driver.find_element(*RegisterPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])
+    driver.find_element(*RegisterPageLocators.REGISTER_BUTTON).click()
+    WebDriverWait(driver, 7).until(
+        EC.visibility_of_element_located(LoginPageLocators.LOGIN_BUTTON)
+    )
+
+
+def close_save_modal(driver):
+    try:
+        save_button = WebDriverWait(driver, 3).until(
+            EC.element_to_be_clickable(AccountPageLocators.SAVE_BUTTON)
+        )
+        save_button.click()
+    except:
+        pass

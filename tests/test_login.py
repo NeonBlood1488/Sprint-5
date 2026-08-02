@@ -2,7 +2,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, ForgotPasswordPageLocators, AccountPageLocators
-from conftest import BASE_URL   # Главная страница
+from config import BASE_URL
 
 
 class TestLogin:

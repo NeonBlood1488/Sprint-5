@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators
-from conftest import BASE_URL   # Главная страница
+from config import BASE_URL
 
 class TestRegistration:
     def test_successful_registration(self, driver, generate_user_data):

@@ -1,31 +1,69 @@
-import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators
-from conftest import BASE_URL   # Главная страница
+from config import BASE_URL
 
 
 class TestConstructor:
-
-    @pytest.mark.parametrize("tab_locator, expected_name", [(MainPageLocators.BUNS_TAB, "Булки"),(MainPageLocators.SAUCES_TAB, "Соусы"),(MainPageLocators.FILLINGS_TAB, "Начинки")])
-    def test_constructor_tabs(self, driver, tab_locator, expected_name):
+    def test_buns_tab_active(self, driver):
         driver.get(BASE_URL)
-        
-        # Если тестируем "Булки" (которые активны по умолчанию), сначала кликаем на другую вкладку
-        if tab_locator == MainPageLocators.BUNS_TAB:
-            driver.find_element(*MainPageLocators.SAUCES_TAB).click()
-            WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current__2BEPc' in d.find_element(*MainPageLocators.SAUCES_TAB).get_attribute('class'))
-        
-        driver.find_element(*tab_locator).click()
-        
-        # Ожидаем появления CSS-класса активной вкладки
-        WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current__2BEPc' in d.find_element(*tab_locator).get_attribute('class'))
-        
-        # Проверяем наличие класса
-        element = driver.find_element(*tab_locator)
-        assert 'tab_tab_type_current__2BEPc' in element.get_attribute('class')
-        
-        # Проверяем текст вкладки
+        # Кликаем на другую вкладку, чтобы "Булки" перестали быть активными по умолчанию
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        # Кликаем на вкладку "Булки"
+        driver.find_element(*MainPageLocators.BUNS_TAB).click()
+        # Ожидаем появления CSS-класса активной вкладки (без автогенерируемого суффикса)
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.BUNS_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.BUNS_TAB)
+        assert 'tab_tab_type_current' in element.get_attribute('class')
+
+    def test_buns_tab_text(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        driver.find_element(*MainPageLocators.BUNS_TAB).click()
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.BUNS_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.BUNS_TAB)
         tab_text = element.find_element(By.TAG_NAME, "span").text
-        assert tab_text == expected_name
+        assert tab_text == "Булки"
+
+    def test_sauces_tab_active(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.SAUCES_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.SAUCES_TAB)
+        assert 'tab_tab_type_current' in element.get_attribute('class')
+
+    def test_sauces_tab_text(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.SAUCES_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.SAUCES_TAB)
+        tab_text = element.find_element(By.TAG_NAME, "span").text
+        assert tab_text == "Соусы"
+
+    def test_fillings_tab_active(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.FILLINGS_TAB).click()
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.FILLINGS_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.FILLINGS_TAB)
+        assert 'tab_tab_type_current' in element.get_attribute('class')
+
+    def test_fillings_tab_text(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.FILLINGS_TAB).click()
+        WebDriverWait(driver, 5).until(
+            lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.FILLINGS_TAB).get_attribute('class')
+        )
+        element = driver.find_element(*MainPageLocators.FILLINGS_TAB)
+        tab_text = element.find_element(By.TAG_NAME, "span").text
+        assert tab_text == "Начинки"
