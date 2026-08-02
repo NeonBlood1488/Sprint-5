@@ -1,13 +1,15 @@
 import pytest
+import random
+import string
+import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
-import random
-import string
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators
-from config import BASE_URL    # Импорт из config.py
+
+BASE_URL = "https://stellarburgers.education-services.ru/"
 
 @pytest.fixture(scope="function")
 def driver():
@@ -20,8 +22,10 @@ def driver():
 def generate_user_data():
     first_name = "Test"
     last_name = "User"
+    # Генерируем уникальный email с timestamp и случайными цифрами
+    timestamp = str(int(time.time() * 1000))
     random_number = ''.join(random.choices(string.digits, k=3))
-    email = f"{first_name}{last_name}{random_number}@yandex.ru"
+    email = f"{first_name}{last_name}{timestamp}{random_number}@yandex.ru"
     password = "123456"
     name = first_name
     return {"email": email, "password": password, "name": name}
