@@ -1,7 +1,7 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, AccountPageLocators
-from config import BASE_URL   # Импорт главной страницы
+from config import BASE_URL
 
 def register_user(driver, user_data):
     driver.get(BASE_URL)
@@ -22,3 +22,16 @@ def close_save_modal(driver):
         save_button.click()
     except:
         pass
+
+### Новая функция: логин и переход в личный кабинет
+def login_and_go_to_profile(driver, user_data):
+    driver.get(BASE_URL)
+    driver.find_element(*MainPageLocators.LOGIN_BUTTON_MAIN).click()
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located(LoginPageLocators.EMAIL_INPUT))
+    driver.find_element(*LoginPageLocators.EMAIL_INPUT).send_keys(user_data["email"])
+    driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(user_data["password"])
+    driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
+    close_save_modal(driver)
+    WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON)) # Ожидание появления кнопки личного кабинета (успешный вход)
+    driver.find_element(*MainPageLocators.PERSONAL_ACCOUNT_BUTTON).click()                 # Переход в личный кабинет
+    WebDriverWait(driver, 5).until(lambda d: "/account/profile" in d.current_url)          # Ждём загрузки страницы профиля
