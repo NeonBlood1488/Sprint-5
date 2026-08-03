@@ -5,7 +5,6 @@ import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
-from helpers import register_user  # Импортируем функцию из helpers.py
 
 @pytest.fixture(scope="function")
 def driver():
@@ -25,8 +24,4 @@ def generate_user_data():
     name = first_name
     return {"email": email, "password": password, "name": name}
 
-@pytest.fixture
-def registered_user(driver, generate_user_data):
-    user_data = generate_user_data
-    register_user(driver, user_data)     # Вызов функции регистрации из helpers вместо примитивной логики
-    return user_data
+### Фикстура registered_user удалена, регистрация теперь вызывается явно в тестах
