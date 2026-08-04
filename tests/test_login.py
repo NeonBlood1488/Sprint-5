@@ -2,11 +2,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, ForgotPasswordPageLocators
 from config import BASE_URL   # Импорт главной страницы
-from helpers import close_save_modal, register_user  # Добавил импорт register_user
+from helpers import close_save_modal, register_user, generate_user_data  ### Добавил импорт generate_user_data
 
 class TestLogin:
-    def test_login_from_main_button(self, driver, generate_user_data):
-        user_data = generate_user_data
+    def test_login_from_main_button(self, driver):
+        user_data = generate_user_data()
         register_user(driver, user_data)  # Явная регистрация перед тестом
 
         driver.get(BASE_URL)
@@ -18,8 +18,8 @@ class TestLogin:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
-    def test_login_from_personal_account(self, driver, generate_user_data):
-        user_data = generate_user_data
+    def test_login_from_personal_account(self, driver):
+        user_data = generate_user_data()
         register_user(driver, user_data)
 
         driver.get(BASE_URL)
@@ -31,8 +31,8 @@ class TestLogin:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
-    def test_login_from_registration_form(self, driver, generate_user_data):
-        user_data = generate_user_data
+    def test_login_from_registration_form(self, driver,):
+        user_data = generate_user_data()
         register_user(driver, user_data)
 
         driver.get(BASE_URL)
@@ -46,8 +46,8 @@ class TestLogin:
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(MainPageLocators.PERSONAL_ACCOUNT_BUTTON))
         assert driver.current_url == BASE_URL
 
-    def test_login_from_forgot_password_form(self, driver, generate_user_data):
-        user_data = generate_user_data
+    def test_login_from_forgot_password_form(self, driver):
+        user_data = generate_user_data()
         register_user(driver, user_data)
 
         driver.get(BASE_URL)

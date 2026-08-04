@@ -5,31 +5,39 @@ from locators import MainPageLocators
 from config import BASE_URL
 
 class TestConstructor:
-    # (локатор вкладки и "need_preclick", когда нужно предварительно кликнуть на "Соусы")
-    @pytest.mark.parametrize("tab_locator, need_preclick", [
-        (MainPageLocators.BUNS_TAB, True),
-        (MainPageLocators.SAUCES_TAB, False),
-        (MainPageLocators.FILLINGS_TAB, False)])
-    def test_tab_active(self, driver, tab_locator, need_preclick):
+    def test_buns_tab_active(self, driver):
         driver.get(BASE_URL)
-        if need_preclick:
-            driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        driver.find_element(*MainPageLocators.BUNS_TAB).click()
+        WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.BUNS_TAB).get_attribute('class'))
+        element = driver.find_element(*MainPageLocators.BUNS_TAB)
+        assert 'tab_tab_type_current' in element.get_attribute('class')
+
+    def test_buns_tab_text(self, driver):
+        driver.get(BASE_URL)
+        driver.find_element(*MainPageLocators.SAUCES_TAB).click()
+        driver.find_element(*MainPageLocators.BUNS_TAB).click()
+        WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current' in d.find_element(*MainPageLocators.BUNS_TAB).get_attribute('class'))
+        element = driver.find_element(*MainPageLocators.BUNS_TAB)
+        tab_text = element.find_element(By.TAG_NAME, "span").text
+        assert tab_text == "Булки"
+
+    @pytest.mark.parametrize("tab_locator", [
+        MainPageLocators.SAUCES_TAB,
+        MainPageLocators.FILLINGS_TAB])
+    def test_tab_active(self, driver, tab_locator):
+        driver.get(BASE_URL)
         driver.find_element(*tab_locator).click()
-        WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current' in d.find_element(*tab_locator).get_attribute('class')) # Ждем-с появления активного класса
+        WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current' in d.find_element(*tab_locator).get_attribute('class'))
         element = driver.find_element(*tab_locator)
         assert 'tab_tab_type_current' in element.get_attribute('class')
 
-    # (локатор вкладки, ожидаемый текст, нужно ли предварительно кликнуть на "Соусы")
-    @pytest.mark.parametrize("tab_locator, expected_text, need_preclick", [
-        (MainPageLocators.BUNS_TAB, "Булки", True),
-        (MainPageLocators.SAUCES_TAB, "Соусы", False),
-        (MainPageLocators.FILLINGS_TAB, "Начинки", False)])
-    def test_tab_text(self, driver, tab_locator, expected_text, need_preclick):
+    @pytest.mark.parametrize("tab_locator, expected_text", [
+        (MainPageLocators.SAUCES_TAB, "Соусы"),
+        (MainPageLocators.FILLINGS_TAB, "Начинки")])
+    def test_tab_text(self, driver, tab_locator, expected_text):
         driver.get(BASE_URL)
-        if need_preclick:
-            driver.find_element(*MainPageLocators.SAUCES_TAB).click()
         driver.find_element(*tab_locator).click()
-        # Ждём активации вкладки
         WebDriverWait(driver, 5).until(lambda d: 'tab_tab_type_current' in d.find_element(*tab_locator).get_attribute('class'))
         element = driver.find_element(*tab_locator)
         tab_text = element.find_element(By.TAG_NAME, "span").text

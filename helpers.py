@@ -1,7 +1,20 @@
+import random
+import string
+import time
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, LoginPageLocators, RegisterPageLocators, AccountPageLocators
-from config import BASE_URL
+from config import BASE_URL   # Импорт главной страницы
+
+def generate_user_data(): ### Перенес сюда
+    first_name = "Test"
+    last_name = "User"
+    timestamp = str(int(time.time() * 1000))
+    random_number = ''.join(random.choices(string.digits, k=3))
+    email = f"{first_name}{last_name}{timestamp}{random_number}@yandex.ru"
+    password = "123456"
+    name = first_name
+    return {"email": email, "password": password, "name": name}
 
 def register_user(driver, user_data):
     driver.get(BASE_URL)
